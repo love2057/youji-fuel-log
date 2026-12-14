@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>油迹可循 · 05 × 08 结合方案</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:#EFEFF1;color:#17181A;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;padding:44px 36px 72px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header{margin-bottom:30px}
+  h1{font-size:25px;font-weight:700;margin:0 0 10px;letter-spacing:.3px}
+  .sub{font-size:14px;line-height:1.75;color:#5B5C60;max-width:760px;margin:0}
+  .sub b{color:#17181A;font-weight:600}
+
+  .tile{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.07),0 10px 22px -12px rgba(0,0,0,.28);transition:transform .18s ease}
+  .tile svg{width:100%;height:100%;display:block}
+  .tile.dark{background:#1B1C1F;color:#fff}
+  .tile.light{background:#F1F1F2;color:#16171A;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+  .tile.sq{border-radius:26%}
+  .tile.rd{border-radius:50%}
+  .tile.lg{width:150px;height:150px}
+  .tile.sm{width:76px;height:76px}
+  .tile:hover{transform:translateY(-2px)}
+
+  .ref{background:#fff;border-radius:18px;padding:20px 22px;margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 26px -18px rgba(0,0,0,.35)}
+  .ref h3{font-size:12.5px;font-weight:600;color:#6A6B70;margin:0 0 14px;letter-spacing:.3px}
+  .ref .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .ref figure{margin:0;display:flex;align-items:center;gap:10px}
+  .ref figcaption{font-size:12px;color:#7A7B7F;line-height:1.4}
+  .ref figcaption b{display:block;color:#17181A;font-size:12.5px;font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:18px}
+  .card{background:#fff;border-radius:18px;padding:22px 24px;display:flex;gap:28px;align-items:center;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 26px -18px rgba(0,0,0,.35)}
+  .card .tiles{display:flex;align-items:center;gap:12px;flex:none}
+  .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#fff;background:#17181A;border-radius:5px;padding:2px 7px}
+  .hd h2{font-size:15.5px;font-weight:700;margin:0}
+  .hd .en{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#AEAFB3}
+  .card .meta{min-width:0}
+  .card p{font-size:13px;line-height:1.75;color:#6A6B70;margin:9px 0 0;max-width:520px}
+
+  footer{margin-top:24px;background:#1B1C1F;color:#C9CACE;border-radius:18px;padding:20px 24px;
+    font-size:13px;line-height:1.85}
+  footer b{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>05 趋势折线 × 08 双滴 · 结合方案</h1>
+    <p class="sub">
+      保留 08 的“一大一小两滴”，把 05 的折线变成连接两滴的那条线：小滴描边在后、大滴实心在前，
+      线从两滴之间穿过。下面给了三种连接方式，<b>看哪个更顺眼</b>。
+    </p>
+  </header>
+
+  <div class="ref">
+    <h3>参考：原来的两个</h3>
+    <div class="row" id="ref"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <b>说明</b><br>
+    三种共用同一套两滴：左下小滴（描边）+ 右上大滴（实心），只换了连接线的画法。选定后我把编号（A / B / C）落地成 v0.3。
+  </footer>
+</div>
+
+<script>
+const DROP_SMALL = `<path d="M31 53C31 53 38.5 60 38.5 67A7.5 7.5 0 0 1 23.5 67C23.5 60 31 53 31 53Z" fill="none" stroke="currentColor" stroke-width="4.5"/>`;
+const DROP_BIG   = `<path d="M71 23C71 23 80.5 32.5 80.5 42A9.5 9.5 0 0 1 61.5 42C61.5 32.5 71 23 71 23Z" fill="currentColor"/>`;
+
+const MERGED = [
+  {
+    id: "A", name: "折线连接", en: "Polyline",
+    desc: "两段折线从小滴右上角出发，先缓后陡地抬进大滴。最接近原折线的硬朗感，也最省笔画。",
+    fg: `${DROP_SMALL}
+         <path d="M37 61 50 53 65 44" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+         ${DROP_BIG}`
+  },
+  {
+    id: "B", name: "弧线连接", en: "Curve",
+    desc: "同样两点之间改成一条 S 形曲线，接缝没有硬角，整体更柔、更像“流动的油”。",
+    fg: `${DROP_SMALL}
+         <path d="M37 61C45 57 51 57 65 44" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+         ${DROP_BIG}`
+  },
+  {
+    id: "C", name: "起伏折线", en: "Fluctuation",
+    desc: "完整保留 05 的“先升、回落、再升”三段起伏，连那条淡淡的基线也留着，两滴当首尾数据点，最像一条油耗曲线。",
+    fg: `<path d="M28 77H78" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".2"/>
+         ${DROP_SMALL}
+         <path d="M37 61 47 52 55 57 65 44" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+         ${DROP_BIG}`
+  }
+];
+
+const ORIGINALS = [
+  { id: "05", name: "趋势折线", en: "Trend",
+    fg: `<path d="M30 80H78" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".22"/>
+         <path d="M31 70 44 53 57 61 71 39" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <circle cx="31" cy="70" r="4.5" fill="currentColor"/>
+         <circle cx="71" cy="39" r="6" fill="currentColor"/>` },
+  { id: "08", name: "双滴", en: "Two Drops",
+    fg: `<path d="M36 54C36 54 45.5 63 45.5 70A9.5 9.5 0 0 1 26.5 70C26.5 63 36 54 36 54Z" fill="none" stroke="currentColor" stroke-width="4.5"/>
+         <path d="M61 33C61 33 76 49 76 56A15 15 0 0 1 46 56C46 49 61 33 61 33Z" fill="currentColor"/>` }
+];
+
+const DARK = { bg: "#1B1C1F", fg: "#FFFFFF" };
+const LIGHT = { bg: "#F1F1F2", fg: "#16171A" };
+
+function tile(ic, theme, shape, size, extra){
+  const t = theme === "dark" ? DARK : LIGHT;
+  return `<div class="tile ${theme} ${shape} ${size}" style="${extra || ""};--bg:${t.bg};background:${t.bg};color:${t.fg}">
+    <svg viewBox="18 18 72 72">${ic.fg}</svg></div>`;
+}
+
+document.getElementById("grid").innerHTML = MERGED.map(ic => `
+  <article class="card">
+    <div class="tiles">
+      ${tile(ic, "dark", "sq", "lg")}
+      ${tile(ic, "dark", "rd", "sm")}
+      ${tile(ic, "light", "sq", "sm")}
+    </div>
+    <div class="meta">
+      <div class="hd"><span class="tag">${ic.id}</span><h2>${ic.name}</h2><span class="en">${ic.en}</span></div>
+      <p>${ic.desc}</p>
+    </div>
+  </article>
+`).join("");
+
+document.getElementById("ref").innerHTML = ORIGINALS.map(ic => `
+  <figure>
+    ${tile(ic, "dark", "sq", "", "width:84px;height:84px")}
+    <figcaption><b>${ic.id} ${ic.name}</b>${ic.en}</figcaption>
+  </figure>
+`).join("");
+</script>
+</body>
+</html>

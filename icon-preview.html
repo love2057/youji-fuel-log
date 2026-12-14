@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>油迹可循 · 图标预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding:32px;
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f4f4f5; color:#18181b;
+  }
+  h1 { font-size:18px; margin:0 0 4px; letter-spacing:.5px; }
+  .sub { font-size:13px; color:#71717a; margin-bottom:26px; }
+  .row { display:flex; gap:26px; flex-wrap:wrap; margin-bottom:30px; }
+  .cell { text-align:center; }
+  .cap { font-size:11px; color:#71717a; margin-top:10px; letter-spacing:.4px; }
+  .box { width:132px; height:132px; position:relative; overflow:hidden; }
+  .box.circle { border-radius:50%; }
+  .box.squircle { border-radius:34px; }
+  .box.flat { border-radius:20px; }
+  .box svg { display:block; width:100%; height:100%; }
+  .light-holder { background:#fff; padding:10px; border-radius:44px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .dark-holder { background:#0a0a0a; padding:10px; border-radius:44px; }
+  .sizes { display:flex; gap:22px; align-items:flex-end; background:#fff; padding:22px 26px; border-radius:18px; }
+  .size-item { text-align:center; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.2px; color:#52525b; margin:0 0 14px; }
+</style>
+</head>
+<body>
+
+<h1>油迹可循 · 应用图标</h1>
+<div class="sub">白色车身剪影 + evenOdd 镂空车窗，深炭灰径向渐变底。零彩色。</div>
+
+<h2>浅色启动器</h2>
+<div class="row">
+  <div class="cell"><div class="light-holder"><div class="box circle" id="l1"></div></div><div class="cap">圆形遮罩</div></div>
+  <div class="cell"><div class="light-holder"><div class="box squircle" id="l2"></div></div><div class="cap">圆角方形</div></div>
+  <div class="cell"><div class="light-holder"><div class="box flat" id="l3"></div></div><div class="cap">无遮罩</div></div>
+</div>
+
+<h2>深色启动器</h2>
+<div class="row">
+  <div class="cell"><div class="dark-holder"><div class="box circle" id="d1"></div></div><div class="cap">圆形遮罩</div></div>
+  <div class="cell"><div class="dark-holder"><div class="box squircle" id="d2"></div></div><div class="cap">圆角方形</div></div>
+</div>
+
+<h2>实际显示尺寸</h2>
+<div class="sizes" id="sizes"></div>
+
+<script>
+const CAR = '<path fill="#fff" fill-rule="evenodd" d="M22,66 L22,57 Q22,54 25.5,53.2 L36,51 L42.5,38.5 Q44,35.5 47.5,35.5 L61,35.5 Q65,35.5 66.5,38.2 L73.5,51 L83,52.6 Q86.5,53.4 86.5,57 L86.5,66 L81.5,66 C81.5,71.2 77.8,75 73,75 C68.2,75 64.5,71.2 64.5,66 L45.5,66 C45.5,71.2 41.8,75 37,75 C32.2,75 28.5,71.2 28.5,66 L22,66 Z M46.6,49.6 L50.6,40.6 Q51.1,39.2 52.9,39.2 L63.4,39.2 Q64.9,39.2 65.5,40.5 L69,49.6 L46.6,49.6 Z"/>';
+
+function svgFor(uid, w, h) {
+  return '<svg viewBox="0 0 108 108" width="' + (w || '100%') + '" height="' + (h || '100%') + '">' +
+    '<defs><radialGradient id="bg' + uid + '" cx="50%" cy="37%" r="76%">' +
+      '<stop offset="0%" stop-color="#2a2a2f"/>' +
+      '<stop offset="55%" stop-color="#1b1b1e"/>' +
+      '<stop offset="100%" stop-color="#0f0f11"/>' +
+    '</radialGradient></defs>' +
+    '<rect width="108" height="108" fill="url(#bg' + uid + ')"/>' + CAR + '</svg>';
+}
+
+['l1','l2','l3','d1','d2'].forEach(id => {
+  document.getElementById(id).innerHTML = svgFor(id);
+});
+
+[96, 72, 56, 48, 36, 24].forEach(s => {
+  const d = document.createElement('div');
+  d.className = 'size-item';
+  d.innerHTML =
+    '<div style="width:' + s + 'px;height:' + s + 'px;border-radius:' + Math.round(s * 0.235) + 'px;overflow:hidden">' +
+    svgFor('s' + s, s, s) + '</div><div class="cap">' + s + 'px</div>';
+  document.getElementById('sizes').appendChild(d);
+});
+</script>
+</body>
+</html>

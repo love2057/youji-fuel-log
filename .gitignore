@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# 本机 SDK 路径，不同机器不同，不能提交
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 构建产物 / 安装包
+*.apk
+*.aab
+captures/

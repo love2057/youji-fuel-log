@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  前景：两滴油。左下小滴用描边（4.5），右上大滴实心，
+  一小一大留出呼吸感，缩到 48dp 也不会糊成一团。纯白，无彩色。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 小滴：描边 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M36,54 C36,54 45.5,63 45.5,70 A9.5,9.5 0 0,1 26.5,70 C26.5,63 36,54 36,54 Z" />
+
+    <!-- 大滴：实心 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M61,33 C61,33 76,49 76,56 A15,15 0 0,1 46,56 C46,49 61,33 61,33 Z" />
+</vector>
